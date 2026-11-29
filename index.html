@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JIMO — Mixing Engineer</title>
+  <meta name="description" content="JIMO — mixing engineer. Mixing across genres, made in FL Studio.">
+  <meta name="theme-color" content="#0B1A12">
+  <link rel="icon" href="images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="bento" id="top">
+
+    <!-- HERO -->
+    <section class="tile hero" aria-labelledby="hero-name">
+      <span class="hero-outline" aria-hidden="true">JIMO</span>
+      <!-- TODO(Jimo): replace with real logo or photo -->
+      <img class="hero-logo" src="images/logo-placeholder.svg" alt="JIMO logo placeholder" width="220" height="220">
+      <div class="hero-text">
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open for mixing</span>
+        <h1 id="hero-name">JIMO</h1>
+        <p class="tagline">Mixing across genres.</p>
+      </div>
+    </section>
+
+    <!-- NOW PLAYING -->
+    <section class="tile now" aria-label="Now playing">
+      <p class="label">Now playing</p>
+      <div class="disc-wrap">
+        <div class="disc" id="disc">
+          <img id="np-cover" src="images/cover-1.svg" alt="" width="120" height="120">
+        </div>
+      </div>
+      <h2 class="np-title" id="np-title">—</h2>
+      <p class="np-genre" id="np-genre"></p>
+      <div class="np-controls">
+        <button class="btn-round" id="np-prev" type="button" aria-label="Previous track">&#x23EE;</button>
+        <button class="btn-round btn-play" id="np-play" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button class="btn-round" id="np-next" type="button" aria-label="Next track">&#x23ED;</button>
+      </div>
+      <div class="progress-row">
+        <span class="time" id="np-cur">0:00</span>
+        <input class="progress" id="np-seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <span class="time" id="np-dur">0:00</span>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="tile stat s1">
+      <p class="stat-num" id="stat-tracks">0</p>
+      <p class="label">Tracks</p>
+    </section>
+    <section class="tile stat s2">
+      <p class="stat-num" id="stat-genres">0</p>
+      <p class="label">Genres</p>
+    </section>
+    <section class="tile stat s3">
+      <p class="stat-num stat-word">FL Studio</p>
+      <p class="label">DAW</p>
+    </section>
+
+    <!-- MADE IN FL STUDIO -->
+    <section class="tile fl">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="fl-icon"><rect x="4" y="8" width="40" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 30v-8M18 30V18M24 30v-6M30 30V16M36 30v-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <p>Made in <strong>FL Studio</strong></p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="tile about" aria-labelledby="about-h">
+      <h2 id="about-h" class="label">About</h2>
+      <!-- TODO(Jimo): replace this placeholder bio -->
+      <p class="placeholder-note">Placeholder bio, edit me</p>
+      <p>I'm Jimo, a mixing engineer working out of FL Studio. I mix across genres, from hip-hop and pop to electronic and R&amp;B, with a focus on clean low end, clear vocals, and mixes that hold up on any speaker. These are my own productions and mixes; your track could be next.</p>
+    </section>
+
+    <!-- TRACKS -->
+    <section class="tile tracks" aria-labelledby="tracks-h">
+      <div class="tracks-head">
+        <h2 id="tracks-h">Tracks</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter by genre"></div>
+      </div>
+      <ul class="track-list" id="track-list"></ul>
+    </section>
+  </main>
+
+  <!-- BOTTOM PLAYER -->
+  <div class="player-bar" role="region" aria-label="Player">
+    <img id="pb-cover" src="images/cover-1.svg" alt="" width="40" height="40">
+    <div class="pb-meta">
+      <p class="pb-title" id="pb-title">—</p>
+      <p class="pb-genre" id="pb-genre"></p>
+    </div>
+    <button class="btn-round btn-play small" id="pb-play" type="button" aria-label="Play">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <div class="pb-progress"><div class="pb-fill" id="pb-fill"></div></div>
+  </div>
+
+  <!-- CONTACT DOCK -->
+  <nav class="dock" aria-label="Contact">
+    <span class="dock-label">Discord</span>
+    <span class="dock-handle">@jimowtous</span>
+    <button class="dock-btn" id="copy-discord" type="button" data-handle="jimowtous">Copy</button>
+    <span class="sr-only" id="copy-status" aria-live="polite"></span>
+  </nav>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js" defer></script>
+</body>
+</html>

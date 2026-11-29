@@ -1,0 +1,38 @@
+# Keeps exactly one Vercel deployment online.
+# Runs when Vercel reports a successful Production deployment, then deletes
+# every other deployment of the project.
+# Requires repo secret VERCEL_TOKEN (vercel.com/account/tokens).
+name: Vercel cleanup
+
+on:
+  deployment_status:
+
+jobs:
+  cleanup:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      TEAM_ID: ${{ vars.VERCEL_TEAM_ID }}
+      LIVE_URL: ${{ github.event.deployment_status.environment_url }}
+    steps:
+      - name: Delete all but the live deployment
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN}" ]; then echo "VERCEL_TOKEN secret not set; skipping."; exit 0; fi
+          API=https://api.vercel.com
+          AUTH="Authorization: Bearer ${VERCEL_TOKEN}"
+          LIVE_HOST="${LIVE_URL#https://}"
+          LIVE_HOST="${LIVE_HOST%/}"
+          LIST=$(curl -fsS -H "$AUTH" "$API/v6/deployments?projectId=${PROJECT_ID}&teamId=${TEAM_ID}&limit=100")
+          # Keep the deployment that just went live (fallback: newest READY production one).
+          KEEP=$(echo "$LIST" | jq -r --arg h "$LIVE_HOST" '.deployments[] | select(.url==$h) | .uid' | head -n1)
+          if [ -z "$KEEP" ]; then
+            KEEP=$(echo "$LIST" | jq -r '[.deployments[] | select(.state=="READY" and .target=="production")] | sort_by(.created) | last | .uid')
+          fi
+          echo "Keeping $KEEP"
+          for id in $(echo "$LIST" | jq -r --arg k "$KEEP" '.deployments[] | select(.uid!=$k) | .uid'); do
+            echo "Deleting $id"
+            curl -fsS -X DELETE -H "$AUTH" "$API/v13/deployments/${id}?teamId=${TEAM_ID}" >/dev/null || echo "Failed to delete $id"
+          done
