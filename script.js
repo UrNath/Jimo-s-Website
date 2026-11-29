@@ -107,8 +107,18 @@
   // =========================================================
   async function load() {
     try {
-      const res = await fetch("data/tracks.json", { cache: "no-cache" });
+      const [res, waves] = await Promise.all([
+        fetch("data/tracks.json", { cache: "no-cache" }),
+        fetch("data/peaks.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      ]);
       tracks = await res.json();
+      // waveforms + durations are precomputed, so no audio is downloaded until someone presses play
+      tracks.forEach((t, i) => {
+        const w = waves[t.file];
+        if (!w) return;
+        peaksCache.set(i, Float32Array.from(w.peaks, (v) => v / 255));
+        durCache.set(i, w.duration);
+      });
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
     } catch (e) {
       tracks = [];
@@ -238,15 +248,17 @@
     drawAllWaves();
   }
 
-  // decode waveforms lazily when a channel scrolls near view
+  // draw waveforms when a channel scrolls near view (from data/peaks.json, no audio fetch)
   const waveObserver = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       waveObserver.unobserve(en.target);
-      const i = Number(en.target.dataset.index);
-      ensurePeaks(i).then(() => { drawWave(i); refreshCover(i); });
+      drawWave(Number(en.target.dataset.index));
     });
   }, { rootMargin: "200px" });
+
+  // Fallback for a track missing from data/peaks.json: decode it only once it is
+  // actually being played (the browser is downloading it at that point anyway).
 
   const pending = new Map();
   function ensurePeaks(i) {
@@ -257,10 +269,12 @@
         const buf = await (await fetch(tracks[i].file)).arrayBuffer();
         const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
         const decoded = await new Ctx(1, 1, 44100).decodeAudioData(buf);
-        peaksCache.set(i, computePeaks(decoded, 800));
+        peaksCache.set(i, computePeaks(decoded, 400));
         durCache.set(i, decoded.duration);
         const durEl = document.querySelector(`.channel[data-index="${i}"] .ch-dur`);
         if (durEl) durEl.textContent = fmt(decoded.duration);
+        drawWave(i);
+        refreshCover(i);
       } catch (e) {
         peaksCache.set(i, null); // draw a flat line on failure
       }
@@ -340,14 +354,10 @@
   }
 
   function seekTrackTo(i, frac) {
-    const go = () => {
-      if (audio.duration) setTime(frac * audio.duration);
-      play();
-    };
-    if (i !== current) {
-      select(i, false);
-      audio.addEventListener("loadedmetadata", go, { once: true });
-    } else go();
+    if (i !== current) select(i, false);
+    if (audio.duration) setTime(frac * audio.duration);
+    else audio.addEventListener("loadedmetadata", () => setTime(frac * audio.duration), { once: true });
+    play();
   }
 
   function markActive() {
@@ -453,7 +463,7 @@
   }
 
   function updateProgress() {
-    const d = audio.duration || 0;
+    const d = audio.duration || durCache.get(current) || 0;
     const p = d ? (audio.currentTime / d) * 100 : 0;
     const seek = $("pl-seek");
     if (!seek.dataset.dragging) seek.value = Math.round(p * 10);
@@ -508,7 +518,10 @@
   });
   seek.addEventListener("change", () => delete seek.dataset.dragging);
 
-  audio.addEventListener("play", () => setPlaying(true));
+  audio.addEventListener("play", () => {
+    setPlaying(true);
+    if (current >= 0 && !peaksCache.has(current)) ensurePeaks(current);
+  });
   audio.addEventListener("pause", () => { setPlaying(false); rawAudio.pause(); });
   audio.addEventListener("loadedmetadata", () => { updateProgress(); drawWave(current); });
   audio.addEventListener("ended", () => step(1));

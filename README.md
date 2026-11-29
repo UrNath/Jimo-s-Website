@@ -9,12 +9,11 @@ One-page site for JIMO, mixing engineer. Plain HTML/CSS/JS, no build step.
 - **Before/after (optional):** add `"raw": "audio/my-mix-raw.mp3"` to a track (the unmixed bounce, same length and start point as the mix). The track gets an A/B badge and the player shows a Mixed/Before switch (keyboard: `B`). Tracks without `raw` hide the switch.
 - **Process steps:** search `TODO(Jimo)` in `index.html` to confirm the four steps.
 - **Audio:** put MP3s (320 kbps) in `audio/`. The current five are Jimo's rhythm-game tracks, encoded from the WAVs in his Drive folder.
+- **Waveforms:** `data/peaks.json` holds each track's waveform and length, so visitors only download an MP3 when they press play. After adding a track, run `python tools/make-peaks.py path/to/mix.wav audio/my-mix.mp3` (16-bit WAV, no extra packages). If you skip it the track still works; its waveform just appears once it starts playing.
 - **Bio:** search `TODO(Jimo)` in `index.html`.
 
 Encode a track: `ffmpeg -i mix.wav -c:a libmp3lame -b:a 320k audio/my-mix.mp3`
 
 ## Deploy
-Pushes to `main` deploy to Vercel Production. Preview deployments are off.
-`.github/workflows/vercel-cleanup.yml` deletes all older deployments after each successful
-production deploy; it needs the `VERCEL_TOKEN` repo secret plus `VERCEL_PROJECT_ID` and
-`VERCEL_TEAM_ID` repo variables.
+Hosted on GitHub Pages from the `main` branch (root folder): https://urnath.github.io/Jimo-s-Website/
+Every push to `main` republishes the site within a minute or two.
