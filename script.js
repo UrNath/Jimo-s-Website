@@ -145,7 +145,7 @@
   }
 
   function renderMarquee(genres) {
-    const words = ["Title themes", "Stage tracks", "Boss fights", "Made in FL Studio", "Every note readable", "Jimowtous"];
+    const words = ["Title themes", "Sigma Boy", "Boss fights", "Made in FL Studio", "67 total brain cells", "Jimowtous"];
     const set = words.map((w) => `<span>${escapeHtml(w)}</span>`).join("");
     $("marquee").innerHTML = set + set; // duplicated for seamless loop
   }
@@ -746,7 +746,7 @@
       });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["work", "process", "about"].forEach((id) => secIO.observe($(id)));
+  ["work", "about"].forEach((id) => secIO.observe($(id)));
 
   // =========================================================
   // Copy Discord

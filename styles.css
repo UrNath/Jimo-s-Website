@@ -312,35 +312,6 @@ body.is-playing .channel.active .ch-play .i-pause { display: block; }
 .ch-dur { font-family: var(--font-mono); font-size: 13px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .empty { padding: 28px; border: 1px dashed var(--line); border-radius: var(--r-md); color: var(--muted); text-align: center; }
 
-/* ---------- Listens ---------- */
-.listen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.listen {
-  padding: 28px; border: 1px solid var(--line); border-radius: var(--r-lg);
-  background: var(--surface);
-  transition: border-color var(--t-ui), transform var(--t-ui) var(--ease-out);
-}
-.listen:hover { border-color: var(--signal-dim); transform: translateY(-3px); }
-.listen h3 { font-size: 22px; font-weight: 600; margin: 22px 0 8px; letter-spacing: -.01em; }
-.listen p { color: var(--muted); }
-.listen-glyph { width: 120px; height: 60px; fill: none; stroke: var(--signal); stroke-width: 3; stroke-linecap: round; }
-.g-low path { stroke-dasharray: 220; stroke-dashoffset: 220; }
-.g-vox path { stroke-dasharray: 60; stroke-dashoffset: 60; }
-.g-tr rect { stroke-dasharray: 140; stroke-dashoffset: 140; }
-.listen.in .listen-glyph * { animation: draw 1.4s var(--ease-out) forwards; animation-delay: calc(var(--d, 0ms) + 200ms); }
-.no-js .listen-glyph *, html:not(.js) .listen-glyph * { stroke-dashoffset: 0; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-
-/* ---------- Process ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; position: relative; }
-.step {
-  padding: 24px; border-top: 2px solid var(--line);
-  transition: border-color var(--t-ui);
-}
-.step.in { border-top-color: var(--signal); transition: border-color 600ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + 300ms); }
-.step-n { display: block; color: var(--signal); font-size: 13px; margin-bottom: 18px; }
-.step h3 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
-.step p { color: var(--muted); }
-
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
 .about-media {
@@ -366,7 +337,6 @@ body.is-playing .channel.active .ch-play .i-pause { display: block; }
   background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
 }
 .crt::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--bars); z-index: 1; }
-.crt-tag { position: absolute; top: 7%; left: 12%; font-size: 11px; letter-spacing: .14em; color: var(--peak); z-index: 1; }
 @keyframes bob { to { transform: translateY(-8px); } }
 .about-aka { color: var(--signal); font-size: 14px; margin-top: 8px; }
 
@@ -452,8 +422,6 @@ body.is-playing .pl-cover { box-shadow: 0 0 0 2px var(--signal); }
 @media (max-width: 960px) {
   .hero-portrait { width: min(52vw, 420px); right: -4vw; bottom: 150px; }
   .hero-portrait img { opacity: .85; }
-  .listen-grid { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: repeat(2, 1fr); }
   .about { grid-template-columns: 1fr; }
   .about-media { max-width: 360px; }
   .channel { grid-template-columns: 28px 52px minmax(0, 1fr) 48px; }
@@ -470,7 +438,6 @@ body.is-playing .pl-cover { box-shadow: 0 0 0 2px var(--signal); }
   .readouts { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
   .readouts > div:nth-child(3) { border-left: 0; }
   .readouts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .steps { grid-template-columns: 1fr; }
   .player {
     grid-template-columns: 44px minmax(0, 1fr) auto;
     grid-template-areas: "cover meta controls" "prog prog prog";
@@ -498,7 +465,6 @@ body.is-playing .pl-cover { box-shadow: 0 0 0 2px var(--signal); }
   .crt img { animation: none; }
   .wordmark span { --lift: 0px !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .listen-glyph * { stroke-dashoffset: 0 !important; }
   .hero-portrait img { --bob: 0px !important; }
 }
 

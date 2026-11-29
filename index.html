@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -25,7 +25,6 @@
     <nav aria-label="Sections">
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
-        <li><a href="#process">Process</a></li>
         <li><a href="#about">About</a></li>
       </ul>
     </nav>
@@ -72,52 +71,10 @@
     <section class="section work" id="work" aria-labelledby="work-h">
       <div class="section-head reveal">
         <p class="eyebrow mono">01 / The session</p>
-        <h2 id="work-h">Hear the work.</h2>
-        <p class="section-sub">A title card, three stages and a boss fight. Every track is a channel: click a waveform to drop in anywhere.</p>
+        <h2 id="work-h">Works</h2>
       </div>
       <div class="chips reveal" id="chips" role="group" aria-label="Filter by genre"></div>
       <ol class="channels" id="channels"></ol>
-    </section>
-
-    <!-- LISTENS FOR -->
-    <section class="section listens" aria-labelledby="listens-h">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">02 / What I listen for</p>
-        <h2 id="listens-h">Three things every mix gets right.</h2>
-      </div>
-      <div class="listen-grid">
-        <article class="listen reveal">
-          <svg class="listen-glyph g-low" viewBox="0 0 120 60" aria-hidden="true"><path d="M0 30 Q15 4 30 30 T60 30 T90 30 T120 30"/></svg>
-          <h3>Low end that lands</h3>
-          <p>Kick and bass sit together instead of fighting, so the track feels heavy without getting muddy.</p>
-        </article>
-        <article class="listen reveal">
-          <svg class="listen-glyph g-vox" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 30h12M24 18v24M34 10v40M44 22v16M54 6v48M64 16v28M74 24v12M84 12v36M94 20v20M104 28v4"/></svg>
-          <h3>Every note readable</h3>
-          <p>In a rhythm game the player has to hear each hit, so leads and percussion cut through cleanly, even at speed.</p>
-        </article>
-        <article class="listen reveal">
-          <svg class="listen-glyph g-tr" viewBox="0 0 120 60" aria-hidden="true"><rect x="8" y="14" width="28" height="32" rx="4"/><rect x="46" y="20" width="22" height="20" rx="10"/><rect x="78" y="10" width="34" height="40" rx="3"/></svg>
-          <h3>Translates everywhere</h3>
-          <p>Checked on monitors, earbuds, a phone speaker and the car, so it sounds right wherever it plays.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section process" id="process" aria-labelledby="process-h">
-      <div class="section-head reveal">
-        <p class="eyebrow mono">03 / Process</p>
-        <h2 id="process-h">From stems to finished mix.</h2>
-        <!-- TODO(Jimo): confirm these steps, turnaround and revision count -->
-        <p class="placeholder-note">Placeholder steps, edit me</p>
-      </div>
-      <ol class="steps">
-        <li class="step reveal"><span class="step-n mono">01</span><h3>Send stems</h3><p>Export your tracks as WAV stems and send a reference you love.</p></li>
-        <li class="step reveal"><span class="step-n mono">02</span><h3>First mix</h3><p>I build the balance, tone and space, then send a first pass to check.</p></li>
-        <li class="step reveal"><span class="step-n mono">03</span><h3>Revisions</h3><p>Tell me what to change. We go back and forth until it's right.</p></li>
-        <li class="step reveal"><span class="step-n mono">04</span><h3>Delivery</h3><p>You get the final mix, ready for mastering and release.</p></li>
-      </ol>
     </section>
 
     <!-- ABOUT -->
@@ -125,11 +82,10 @@
       <div class="about-media reveal">
         <div class="crt">
           <img src="images/jimo-avatar.webp" alt="Illustrated portrait of Jimowtous: violet hair, glasses and a smile" width="256" height="256" loading="lazy">
-          <span class="crt-tag mono">CH 01 · ON AIR</span>
         </div>
       </div>
       <div class="about-copy reveal">
-        <p class="eyebrow mono">04 / About</p>
+        <p class="eyebrow mono">02 / About</p>
         <h2 id="about-h">Hi, I'm Jimo.</h2>
         <p class="about-aka mono">a.k.a. Jimowtous</p>
         <!-- TODO(Jimo): replace this placeholder bio -->
@@ -140,7 +96,7 @@
 
     <!-- CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-h">
-      <p class="eyebrow mono reveal">05 / Contact</p>
+      <p class="eyebrow mono reveal">03 / Contact</p>
       <h2 id="contact-h" class="contact-big reveal">Your track<br>could be next.</h2>
       <div class="contact-card reveal">
         <div>
@@ -197,6 +153,6 @@
 
   <audio id="audio" preload="none"></audio>
   <audio id="audio-raw" preload="none"></audio>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>
