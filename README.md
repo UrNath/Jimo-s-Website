@@ -16,4 +16,4 @@ Encode a track: `ffmpeg -i mix.wav -c:a libmp3lame -b:a 320k audio/my-mix.mp3`
 
 ## Deploy
 Hosted on GitHub Pages from the `main` branch (root folder): https://urnath.github.io/Jimo-s-Website/
-Every push to `main` republishes the site within a minute or two.
+Every push to `main` republishes the site within a minute or two. When you change `styles.css` or `script.js`, bump the `?v=` number on their links in `index.html` so visitors don't get an old cached copy.
